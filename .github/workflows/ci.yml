@@ -33,7 +33,7 @@ jobs:
       ci-sssd: ${{ steps.conditional.outputs.ci-sssd }}
       ci-store-matrix: ${{ steps.conditional-stores.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: conditional
         uses: ./.github/actions/conditional
@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: conditional
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build Keycloak
         uses: ./.github/actions/build-keycloak
@@ -65,7 +65,7 @@ jobs:
     needs: build
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: unit-test-setup
         name: Unit test setup
@@ -102,7 +102,7 @@ jobs:
         group: [1, 2, 3, 4, 5, 6]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -137,7 +137,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -181,7 +181,7 @@ jobs:
         os: [ ubuntu-latest, windows-latest ]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # We want to download Keycloak artifacts
       - id: integration-test-setup
@@ -224,7 +224,7 @@ jobs:
     env:
       MAVEN_OPTS: -Xmx1024m
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: unit-test-setup
         name: Unit test setup
@@ -264,7 +264,7 @@ jobs:
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -314,7 +314,7 @@ jobs:
         db: ${{ fromJson(needs.conditional.outputs.ci-store-matrix) }}
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: aurora-init
         name: Initialize Aurora environment
@@ -432,7 +432,7 @@ jobs:
     if: needs.conditional.outputs.ci-store == 'true'
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -466,7 +466,7 @@ jobs:
     env:
       MAVEN_OPTS: -Xmx1024m
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -499,7 +499,7 @@ jobs:
     needs: build
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fake fips
         run: |
@@ -534,7 +534,7 @@ jobs:
         mode: [non-strict, strict]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fake fips
         run: |
@@ -588,7 +588,7 @@ jobs:
         browser: [chrome, firefox]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -629,7 +629,7 @@ jobs:
           # - firefox  disabled until https://github.com/keycloak/keycloak/issues/20777 is resolved
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -671,7 +671,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -709,7 +709,7 @@ jobs:
         database: [postgres, mysql, oracle, mssql, mariadb]
       fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: integration-test-setup
         name: Integration test setup
@@ -767,7 +767,7 @@ jobs:
       - migration-tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/status-check
         with:
           jobs: ${{ toJSON(needs) }}
